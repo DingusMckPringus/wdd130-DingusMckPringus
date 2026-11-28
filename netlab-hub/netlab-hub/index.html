@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free, beginner-friendly networking labs with diagrams, step-by-step commands, and Security+ and CCNA study paths.">
+  <meta name="author" content="Orlando Santiago">
+  <title>NetLab Hub | Learn Networking by Doing</title>
+  <link rel="icon" href="images/logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.svg" alt="NetLab Hub logo, home." width="220" height="59">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="paths.html">Study Paths</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="hero">
+      <div>
+        <h1>Learn Networking by Doing</h1>
+        <p>Reading about networks is like learning to swim from a book. NetLab Hub gives you short, hands-on labs built around real problems: segmenting a network, locking down a router, and fixing an outage. Each lab includes a diagram, step-by-step instructions, and the exact commands to type. All you need to start is a laptop and free software.</p>
+        <div class="buttons">
+          <a href="labs.html" class="btn btn-primary">Start a Lab &rarr;</a>
+          <a href="paths.html" class="btn btn-secondary">See Study Paths</a>
+        </div>
+      </div>
+      <img src="images/hero-homelab.webp" alt="Network rack with patch cables running from a patch panel into two switches and a router" width="1200" height="800">
+    </section>
+
+    <!-- Section 2: How It Works -->
+    <section>
+      <h2>How It Works</h2>
+      <div class="grid-3">
+        <div class="card step">
+          <span class="step-number">1</span>
+          <h3>Pick a Lab</h3>
+          <p>Choose a lab that matches your level. Each one takes 20&ndash;45 minutes.</p>
+        </div>
+        <div class="card step">
+          <span class="step-number">2</span>
+          <h3>Build It</h3>
+          <p>Follow the diagram and type each command in Cisco Packet Tracer or on real gear.</p>
+        </div>
+        <div class="card step">
+          <span class="step-number">3</span>
+          <h3>Check Your Work</h3>
+          <p>Compare your results with the expected output so you know your lab really works.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Featured Labs -->
+    <section>
+      <h2>Featured Labs</h2>
+      <div class="grid-3">
+        <article class="card lab-card">
+          <img src="images/lab-vlan.webp" alt="Diagram of one switch with Staff and Guest VLANs" width="600" height="400">
+          <h3>VLAN Basics</h3>
+          <span class="badge badge-beginner">Beginner</span>
+          <p>Split one switch into separate Staff and Guest networks, and see why devices in different VLANs can't talk to each other.</p>
+          <a href="labs.html#vlan-basics">Open lab &rarr;</a>
+        </article>
+        <article class="card lab-card">
+          <img src="images/lab-firewall.webp" alt="Router inside a shield with a padlock, blocking guest traffic from staff" width="600" height="400">
+          <h3>Secure the Edge</h3>
+          <span class="badge badge-intermediate">Intermediate</span>
+          <p>Write your first access control list to keep guest traffic away from staff computers.</p>
+          <a href="labs.html#secure-edge">Open lab &rarr;</a>
+        </article>
+        <article class="card lab-card">
+          <img src="images/lab-outage.webp" alt="Command prompt showing a failed ping with 100 percent packet loss" width="600" height="400">
+          <h3>Fix the Outage</h3>
+          <span class="badge badge-intermediate">Intermediate</span>
+          <p>Three things are broken. Use a step-by-step troubleshooting method to find and fix each one.</p>
+          <a href="labs.html#fix-outage">Open lab &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Why NetLab Hub? -->
+    <section class="about">
+      <img src="images/about-study.webp" alt="Laptop, handwritten networking notes and a CCNA checklist on a study desk" width="800" height="600">
+      <div>
+        <h2>Why NetLab Hub?</h2>
+        <p>I built NetLab Hub because I'm on the same path as you. I earned my CompTIA Security+ and I'm studying for my Cisco CCNA right now. The hardest part for me wasn't the theory; it was the moment I sat down at a command prompt and didn't know what to type. These are the labs I wish I'd had: short, practical, and focused on what shows up on the exam and on the job. Every lab here is one I've built and tested myself.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Home</a> &middot; <a href="labs.html">Labs</a> &middot; <a href="paths.html">Study Paths</a></p>
+    <p>&copy; 2026 NetLab Hub. Built for WDD 130 at BYU-Idaho. Cisco, CCNA and Packet Tracer are trademarks of Cisco Systems; Security+ is a trademark of CompTIA. NetLab Hub is not affiliated with either company.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-label="NetLab Hub icon">
+  <rect width="360" height="360" rx="70" fill="#0B1F33"/>
+  <g stroke="#3DDC84" stroke-width="10" fill="#0E7C86">
+    <line x1="180" y1="95" x2="92" y2="235"/>
+    <line x1="180" y1="95" x2="268" y2="235"/>
+    <line x1="92" y1="235" x2="268" y2="235"/>
+    <circle cx="180" cy="95" r="36"/>
+    <circle cx="92" cy="235" r="36"/>
+    <circle cx="268" cy="235" r="36"/>
+  </g>
+  <text x="180" y="328" text-anchor="middle" font-family="'JetBrains Mono','Courier New',monospace" font-size="52" font-weight="700" fill="#F2A900">&gt;_</text>
+</svg>
