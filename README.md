@@ -4,7 +4,7 @@
 
 NetLab Hub is a hands-on lab website that teaches networking through practice instead of memorization. It gives beginners short, real-world labs, each with a network diagram, step-by-step instructions, and the exact commands to type, plus study paths that connect every lab to the CompTIA Security+ and Cisco CCNA exams.
 
-**Live site:** https://GITHUB-USERNAME.github.io/netlab-hub/
+**Live site:** https://GITHUB-USERNAME.github.io/netlab-hub/](https://dingusmckpringus.github.io/wdd130-DingusMckPringus
 
 ## WDD 130 Team Project 18
 
