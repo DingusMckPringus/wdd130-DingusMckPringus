@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Set up a free practice lab and follow step-by-step Security+ and CCNA study paths that connect every exam topic to a hands-on NetLab Hub lab.">
+  <meta name="author" content="Courtney Berry">
+  <title>Study Paths | NetLab Hub</title>
+  <link rel="icon" href="images/logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.svg" alt="NetLab Hub logo, home." width="220" height="59">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="paths.html" class="active">Study Paths</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Page intro -->
+    <section>
+      <img src="images/paths-banner.webp" alt="Dashed network path running from Start through Security+ and Labs to CCNA" width="1600" height="400">
+      <h1>Study Paths</h1>
+      <p>A certification is easier to earn when you know what to study and in what order. Start by setting up a free practice lab, then follow the Security+ or CCNA path below. Every exam topic is matched to a NetLab Hub lab, so you practice each idea with real commands instead of just reading about it.</p>
+    </section>
+
+    <!-- Section 2: Set up your practice lab -->
+    <section class="about">
+      <img src="images/packet-tracer.webp" alt="Network simulator window showing a switch connected to four PCs, with a failed ping between two of them" width="900" height="560">
+      <div>
+        <h2>Set Up Your Practice Lab</h2>
+        <p>You don't need expensive gear to start. Every lab on NetLab Hub works in Cisco Packet Tracer, a free network simulator.</p>
+        <ol>
+          <li>Create a free account with the Cisco Networking Academy.</li>
+          <li>Download and install Cisco Packet Tracer for your computer.</li>
+          <li>Open a new file and drag in one switch and two PCs.</li>
+          <li>Connect them with cables and ping one PC from the other. If the ping works, you're ready for your first lab.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="about">
+      <img src="images/home-lab-gear.webp" alt="Switch and router stacked on a desk, cabled to a laptop showing a router command prompt" width="800" height="600">
+      <div>
+        <h2>Ready for Real Gear?</h2>
+        <p>Once you're comfortable in the simulator, a small home lab lets you practice on real equipment. A used switch, a used router, a console cable, and a laptop are enough to run every NetLab Hub lab. Typing commands into real hardware builds the confidence you'll need on the job.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Choose your path -->
+    <section>
+      <h2>Choose Your Path</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Start Here</h3>
+          <span class="badge badge-beginner">Beginner</span>
+          <p>New to networking? Set up your practice lab, then complete VLAN Basics to learn how switches separate traffic.</p>
+          <a href="labs.html#vlan-basics">Open VLAN Basics &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>CompTIA Security+</h3>
+          <span class="badge badge-beginner">Beginner</span>
+          <p>Learn the security basics employers expect, then practice them by locking down a network and finding what's broken.</p>
+          <a href="#security-plus">See the Security+ path &rarr;</a>
+        </article>
+        <article class="card">
+          <h3>Cisco CCNA</h3>
+          <span class="badge badge-intermediate">Intermediate</span>
+          <p>Follow an 8-week plan that takes you from network basics to troubleshooting, with a lab for each stage.</p>
+          <a href="#ccna">See the CCNA path &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Security+ path -->
+    <section id="security-plus">
+      <h2>Security+ Study Path</h2>
+      <p>Security+ covers how to protect networks, systems, and data. Use these labs to practice the hands-on parts of each topic.</p>
+      <div class="grid-3">
+        <div class="card step">
+          <span class="step-number">1</span>
+          <h3>Network Segmentation</h3>
+          <p>Learn why splitting a network into zones limits the damage an attacker can do.</p>
+          <a href="labs.html#vlan-basics">Practice: VLAN Basics</a>
+        </div>
+        <div class="card step">
+          <span class="step-number">2</span>
+          <h3>Access Control</h3>
+          <p>Use access control lists to allow the traffic you want and block everything else.</p>
+          <a href="labs.html#secure-edge">Practice: Secure the Edge</a>
+        </div>
+        <div class="card step">
+          <span class="step-number">3</span>
+          <h3>Security Operations</h3>
+          <p>Respond to problems with a clear, step-by-step method to find and fix the cause.</p>
+          <a href="labs.html#fix-outage">Practice: Fix the Outage</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: CCNA path -->
+    <section id="ccna">
+      <h2>8-Week CCNA Study Roadmap</h2>
+      <img src="images/ccna-roadmap.webp" alt="Eight-week CCNA roadmap: weeks 1 and 2 Network Fundamentals, weeks 3 and 4 Network Access, week 5 IP Connectivity, week 6 Services and Security, week 7 Troubleshooting, and week 8 Automation and Review" width="900" height="400">
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Weeks</th>
+              <th>Exam Topic</th>
+              <th>Practice Lab</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1&ndash;2</td>
+              <td>Network Fundamentals</td>
+              <td>Build your first network in <a href="labs.html#vlan-basics">VLAN Basics</a></td>
+            </tr>
+            <tr>
+              <td>3&ndash;4</td>
+              <td>Network Access</td>
+              <td><a href="labs.html#vlan-basics">VLAN Basics</a></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>IP Connectivity</td>
+              <td>Set up routing for <a href="labs.html#secure-edge">Secure the Edge</a></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Services and Security</td>
+              <td><a href="labs.html#secure-edge">Secure the Edge</a></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Troubleshooting</td>
+              <td><a href="labs.html#fix-outage">Fix the Outage</a></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Automation and Review</td>
+              <td>Repeat all three labs from memory</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 6: Call to action -->
+    <section class="hero">
+      <div>
+        <h2>Ready to Start?</h2>
+        <p>Pick your path, open your first lab, and type your first command today.</p>
+        <div class="buttons">
+          <a href="labs.html" class="btn btn-primary">Start a Lab &rarr;</a>
+          <a href="index.html" class="btn btn-secondary">Back to Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Home</a> &middot; <a href="labs.html">Labs</a> &middot; <a href="paths.html">Study Paths</a></p>
+    <p>&copy; 2026 NetLab Hub. Built for WDD 130 at BYU-Idaho. Cisco, CCNA and Packet Tracer are trademarks of Cisco Systems; Security+ is a trademark of CompTIA. NetLab Hub is not affiliated with either company.</p>
+  </footer>
+</body>
+</html>
