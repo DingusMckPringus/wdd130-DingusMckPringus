@@ -359,6 +359,28 @@ summary {
   padding: 40px;
 }
 
+/* ===== Study Paths page ===== */
+.roadmap img {
+  margin: 0 auto 24px;
+}
+
+.roadmap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.roadmap th,
+.roadmap td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--gray);
+}
+
+.roadmap th {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
 /* ===== Mobile (under 700px) ===== */
 @media (max-width: 700px) {
   h1 {
@@ -389,5 +411,10 @@ summary {
 
   pre {
     font-size: 0.85rem;
+  }
+
+  .roadmap th,
+  .roadmap td {
+    padding: 8px;
   }
 }
