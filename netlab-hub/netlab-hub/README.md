@@ -4,7 +4,7 @@
 
 NetLab Hub is a hands-on lab website that teaches networking through practice instead of memorization. It gives beginners short, real-world labs, each with a network diagram, step-by-step instructions, and the exact commands to type, plus study paths that connect every lab to the CompTIA Security+ and Cisco CCNA exams.
 
-**Live site:** [dingusmckpringus.github.io/wdd130-DingusMckPringus](https://dingusmckpringus.github.io/wdd130-DingusMckPringus/)
+**Live site:** https://GITHUB-USERNAME.github.io/netlab-hub/
 
 ## WDD 130 Team Project 18
 
@@ -23,11 +23,11 @@ IT students, help desk technicians, and career changers who are preparing for th
 
 ## Pages
 
-| File | Page | Live link | Purpose |
-|---|---|---|---|
-| `index.html` | Home | [Home](https://dingusmckpringus.github.io/wdd130-DingusMckPringus/) | Explain what NetLab Hub is, show how the labs work, and send visitors to their first lab or study path. |
-| `labs.html` | Labs | [Labs](https://dingusmckpringus.github.io/wdd130-DingusMckPringus/labs.html) | Hold the complete, step-by-step labs: [VLAN Basics](https://dingusmckpringus.github.io/wdd130-DingusMckPringus/labs.html#vlan-basics), [Secure the Edge](https://dingusmckpringus.github.io/wdd130-DingusMckPringus/labs.html#secure-edge), and [Fix the Outage](https://dingusmckpringus.github.io/wdd130-DingusMckPringus/labs.html#fix-outage). |
-| `paths.html` | Study Paths | [Study Paths](https://dingusmckpringus.github.io/wdd130-DingusMckPringus/paths.html) | Help visitors set up their practice lab and plan Security+ and CCNA studies, connecting each exam topic to a lab. |
+| File | Page | Purpose |
+|---|---|---|
+| `index.html` | Home | Explain what NetLab Hub is, show how the labs work, and send visitors to their first lab or study path. |
+| `labs.html` | Labs | Hold the complete, step-by-step labs: VLAN Basics, Secure the Edge, and Fix the Outage. |
+| `paths.html` | Study Paths | Help visitors set up their practice lab and plan Security+ and CCNA studies, connecting each exam topic to a lab. |
 
 ## File Structure
 
