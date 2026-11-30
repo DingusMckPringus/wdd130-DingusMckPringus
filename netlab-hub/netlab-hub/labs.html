@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Three hands-on networking labs with diagrams, step-by-step instructions, and the exact Cisco commands to type: VLAN Basics, Secure the Edge, and Fix the Outage.">
+  <meta name="author" content="Courtney Berry">
+  <title>Labs | NetLab Hub</title>
+  <link rel="icon" href="images/logo-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.svg" alt="NetLab Hub logo, home." width="220" height="59">
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="labs.html" class="active">Labs</a></li>
+          <li><a href="paths.html">Study Paths</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Page intro -->
+    <section>
+      <img class="page-banner" src="images/labs-banner.webp" alt="Patch panel with rows of colorful network cables plugged into numbered ports" width="1600" height="400">
+      <h1>Labs</h1>
+      <p>Each lab gives you a network diagram, step-by-step instructions, and the exact commands to type. Build them in Cisco Packet Tracer or on real gear. Work through them in order: each lab builds on the skills from the one before it.</p>
+    </section>
+
+    <!-- Section 2: Lab list -->
+    <section>
+      <h2>Choose a Lab</h2>
+      <div class="grid-3">
+        <div class="card step">
+          <span class="step-number">1</span>
+          <h3>VLAN Basics</h3>
+          <span class="badge badge-beginner">Beginner</span>
+          <p>About 20 minutes</p>
+          <a href="#vlan-basics">Go to Lab 1 &rarr;</a>
+        </div>
+        <div class="card step">
+          <span class="step-number">2</span>
+          <h3>Secure the Edge</h3>
+          <span class="badge badge-intermediate">Intermediate</span>
+          <p>About 30 minutes</p>
+          <a href="#secure-edge">Go to Lab 2 &rarr;</a>
+        </div>
+        <div class="card step">
+          <span class="step-number">3</span>
+          <h3>Fix the Outage</h3>
+          <span class="badge badge-intermediate">Intermediate</span>
+          <p>About 45 minutes</p>
+          <a href="#fix-outage">Go to Lab 3 &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Lab 1 -->
+    <section id="vlan-basics" class="card lab">
+      <h2>Lab 1: VLAN Basics</h2>
+      <p class="lab-meta"><span class="badge badge-beginner">Beginner</span> About 20 minutes &middot; 1 switch, 4 PCs</p>
+      <p><strong>Goal:</strong> Split one switch into a Staff network and a Guest network, then prove that devices in different VLANs can't talk to each other, even when their IP addresses are in the same range.</p>
+      <img src="images/vlan-topology.webp" alt="Lab 1 diagram: switch SW1 with PC1 on Fa0/1 and PC2 on Fa0/2 in VLAN 10 Staff, and PC3 on Fa0/3 and PC4 on Fa0/4 in VLAN 20 Guest. All PCs use addresses 192.168.1.11 to 192.168.1.14 with mask 255.255.255.0" width="1000" height="600">
+
+      <h3>Step 1: Build the network</h3>
+      <ol>
+        <li>Add one Cisco 2960 switch and four PCs.</li>
+        <li>Connect PC1 to Fa0/1, PC2 to Fa0/2, PC3 to Fa0/3, and PC4 to Fa0/4 with straight-through cables.</li>
+        <li>Give each PC the IP address shown in the diagram with the subnet mask 255.255.255.0.</li>
+      </ol>
+
+      <h3>Step 2: Create the VLANs</h3>
+      <p>Open the switch's command line and type:</p>
+<pre><code>enable
+configure terminal
+vlan 10
+ name STAFF
+vlan 20
+ name GUEST
+exit</code></pre>
+
+      <h3>Step 3: Put each port in its VLAN</h3>
+<pre><code>interface range fa0/1 - 2
+ switchport mode access
+ switchport access vlan 10
+interface range fa0/3 - 4
+ switchport mode access
+ switchport access vlan 20
+end
+copy running-config startup-config</code></pre>
+
+      <h3>Step 4: Check your work</h3>
+      <p>Type <code>show vlan brief</code>. You should see your ports listed under the right VLANs:</p>
+<pre><code>VLAN Name                             Status    Ports
+---- -------------------------------- --------- ------------------------
+1    default                          active    Fa0/5, Fa0/6, Fa0/7 ...
+10   STAFF                            active    Fa0/1, Fa0/2
+20   GUEST                            active    Fa0/3, Fa0/4</code></pre>
+      <p>Then test from the PCs' command prompts:</p>
+      <ul>
+        <li>From PC1, <code>ping 192.168.1.12</code> (PC2, same VLAN) should <strong>succeed</strong>.</li>
+        <li>From PC1, <code>ping 192.168.1.13</code> (PC3, different VLAN) should <strong>fail</strong> with "Request timed out."</li>
+      </ul>
+      <p class="tip"><strong>Why it works:</strong> A VLAN is its own separate network inside the switch. The switch never forwards traffic from VLAN 10 to VLAN 20, so a router is needed for the two to talk. You'll add one in Lab 2.</p>
+    </section>
+
+    <!-- Section 4: Lab 2 -->
+    <section id="secure-edge" class="card lab">
+      <h2>Lab 2: Secure the Edge</h2>
+      <p class="lab-meta"><span class="badge badge-intermediate">Intermediate</span> About 30 minutes &middot; 1 router, 2 switches, 2 PCs</p>
+      <p><strong>Goal:</strong> Connect a Staff network and a Guest network through a router, then write an access control list (ACL) that blocks guest traffic from reaching staff computers.</p>
+      <img src="images/acl-topology.webp" alt="Lab 2 diagram: router R1 connects to the Staff LAN 192.168.10.0/24 on G0/0/0 at 192.168.10.1 and the Guest LAN 192.168.20.0/24 on G0/0/1 at 192.168.20.1. ACL 10 is applied outbound on G0/0/0 to block guest traffic from reaching the Staff PC" width="1000" height="700">
+
+      <h3>Step 1: Build the network</h3>
+      <ol>
+        <li>Add an ISR 4331 router, two 2960 switches, and two PCs.</li>
+        <li>Connect R1 G0/0/0 to SW-Staff, and R1 G0/0/1 to SW-Guest. Connect one PC to each switch.</li>
+        <li>Set the Staff PC to 192.168.10.10, mask 255.255.255.0, default gateway 192.168.10.1.</li>
+        <li>Set the Guest PC to 192.168.20.10, mask 255.255.255.0, default gateway 192.168.20.1.</li>
+      </ol>
+
+      <h3>Step 2: Configure the router</h3>
+<pre><code>enable
+configure terminal
+interface g0/0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+interface g0/0/1
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+end</code></pre>
+      <p>From the Guest PC, <code>ping 192.168.10.10</code>. It should <strong>succeed</strong>. The router is now passing traffic between the two networks, which means guests can reach staff computers. That's the problem you'll fix next.</p>
+
+      <h3>Step 3: Write and apply the ACL</h3>
+<pre><code>configure terminal
+access-list 10 deny 192.168.20.0 0.0.0.255
+access-list 10 permit any
+interface g0/0/0
+ ip access-group 10 out
+end
+copy running-config startup-config</code></pre>
+
+      <h3>Step 4: Check your work</h3>
+      <p>Type <code>show access-lists</code> on R1:</p>
+<pre><code>Standard IP access list 10
+    10 deny   192.168.20.0, wildcard bits 0.0.0.255
+    20 permit any</code></pre>
+      <ul>
+        <li>From the Guest PC, <code>ping 192.168.10.10</code> should now <strong>fail</strong>.</li>
+        <li>From the Guest PC, <code>ping 192.168.20.1</code> (its own gateway) should still <strong>succeed</strong>.</li>
+        <li>Run <code>show access-lists</code> again. The deny line now shows a match count, which proves the ACL is blocking the guest traffic.</li>
+      </ul>
+      <p class="tip"><strong>Don't skip <code>permit any</code>:</strong> Every ACL ends with a hidden "deny everything" rule. Without the permit line, the router would block all traffic going to the Staff LAN, not just guest traffic. Standard ACLs only check the source address, so place them close to the destination, as you did here.</p>
+    </section>
+
+    <!-- Section 5: Lab 3 -->
+    <section id="fix-outage" class="card lab">
+      <h2>Lab 3: Fix the Outage</h2>
+      <p class="lab-meta"><span class="badge badge-intermediate">Intermediate</span> About 45 minutes &middot; 1 router, 1 switch, 1 PC, 1 server</p>
+      <p><strong>Goal:</strong> The front desk PC can't reach the file server, and three things are broken. Use a step-by-step troubleshooting method to find and fix each one instead of guessing.</p>
+      <img src="images/outage-topology.webp" alt="Lab 3 diagram: Front Desk PC in VLAN 10 with gateway 192.168.10.1 connects to switch SW1 port Fa0/5, which connects to router R1 interfaces G0/0/0 and G0/0/1, then to a file server at 192.168.30.5. Question marks mark a wrong default gateway, a port in the wrong VLAN, and an interface shut down. The method is Physical, Interfaces, VLAN, IP settings, then ping each hop" width="1000" height="600">
+
+      <h3>Before You Start</h3>
+      <p>Build the network from the diagram so the front desk PC can reach the file server. Then ask a study partner to break three things without telling you what they changed. Working alone? Open the answer key at the end of this lab, make the three changes yourself, and wait a day before you try to fix them.</p>
+
+      <h3>Step 1: Physical</h3>
+      <p>Check every cable. In Packet Tracer, a red triangle on a link means it's down; green means it's up. On real gear, look for link lights on each port.</p>
+
+      <h3>Step 2: Interfaces</h3>
+      <p>On R1, type:</p>
+<pre><code>show ip interface brief</code></pre>
+      <p>Every interface you use should say <code>up</code> and <code>up</code>. If one says <code>administratively down</code>, someone shut it off. Turn it back on, using the name of the interface that's down (G0/0/1 is just an example):</p>
+<pre><code>configure terminal
+interface g0/0/1
+ no shutdown
+end</code></pre>
+
+      <h3>Step 3: VLAN</h3>
+      <p>On SW1, type <code>show vlan brief</code> and find Fa0/5. The front desk PC belongs in VLAN 10. If Fa0/5 is listed under a different VLAN, move it:</p>
+<pre><code>configure terminal
+interface fa0/5
+ switchport access vlan 10
+end</code></pre>
+
+      <h3>Step 4: IP Settings</h3>
+      <p>On the front desk PC, type <code>ipconfig</code>. The default gateway must match R1's address on that network: 192.168.10.1. If it shows anything else, correct it in the PC's IP settings.</p>
+
+      <h3>Step 5: Ping Each Hop</h3>
+      <p>Test one hop at a time from the front desk PC, moving outward. The first ping that fails tells you exactly where the problem is.</p>
+<pre><code>ping 192.168.10.1
+ping 192.168.30.5</code></pre>
+      <p>When both pings succeed, the outage is fixed. Save the switch and router configurations with <code>copy running-config startup-config</code>.</p>
+
+      <details>
+        <summary>Answer key: the three faults</summary>
+        <ol>
+          <li><strong>Wrong default gateway:</strong> the PC's gateway was set to an address other than 192.168.10.1.</li>
+          <li><strong>Port in the wrong VLAN:</strong> SW1 Fa0/5 was assigned to a VLAN other than VLAN 10.</li>
+          <li><strong>Interface shut down:</strong> an R1 interface was turned off with the <code>shutdown</code> command.</li>
+        </ol>
+      </details>
+      <p class="tip"><strong>Work from the bottom up:</strong> Most outages are simple, like a cable, a shut-down port, or a typo. Checking each layer in order keeps you from changing settings that were already correct.</p>
+    </section>
+
+    <!-- Section 6: Call to action -->
+    <section class="card cta">
+      <h2>Ready for More?</h2>
+      <p>See how each lab connects to the Security+ and CCNA exams, and plan your next eight weeks of study.</p>
+      <div class="buttons">
+        <a href="paths.html" class="btn btn-primary">See Study Paths &rarr;</a>
+        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="index.html">Home</a> &middot; <a href="labs.html">Labs</a> &middot; <a href="paths.html">Study Paths</a></p>
+    <p>&copy; 2026 NetLab Hub. Built for WDD 130 at BYU-Idaho. Cisco, CCNA and Packet Tracer are trademarks of Cisco Systems; Security+ is a trademark of CompTIA. NetLab Hub is not affiliated with either company.</p>
+  </footer>
+</body>
+</html>

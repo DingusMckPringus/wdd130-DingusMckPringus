@@ -287,6 +287,78 @@ footer p {
   margin: 8px auto;
 }
 
+/* ===== Page banners (Labs and Study Paths) ===== */
+.page-banner {
+  border-radius: 8px;
+  margin: 40px 0 24px;
+}
+
+/* ===== Labs page ===== */
+.lab {
+  padding: 40px;
+}
+
+.lab > img {
+  margin: 24px auto;
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+}
+
+.lab h3 {
+  margin-top: 2rem;
+}
+
+.lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+pre {
+  background-color: var(--navy);
+  color: var(--green);
+  font-family: var(--code-font);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 16px 20px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+p code,
+li code {
+  background-color: var(--gray);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+.tip {
+  background-color: var(--tip-bg);
+  border-left: 4px solid var(--amber);
+  padding: 16px 20px;
+  border-radius: 6px;
+  margin-top: 24px;
+}
+
+details {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 2px solid var(--gray);
+  border-radius: 6px;
+}
+
+summary {
+  font-weight: 600;
+  color: var(--teal);
+  cursor: pointer;
+}
+
+.cta {
+  padding: 40px;
+}
+
 /* ===== Mobile (under 700px) ===== */
 @media (max-width: 700px) {
   h1 {
@@ -309,7 +381,13 @@ footer p {
   }
 
   .hero,
-  .about {
+  .about,
+  .lab,
+  .cta {
     padding: 24px;
+  }
+
+  pre {
+    font-size: 0.85rem;
   }
 }
